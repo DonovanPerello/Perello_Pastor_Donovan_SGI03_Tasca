@@ -6,6 +6,7 @@ package dpvi.app;
 
 import dpvi.app.event_sistem.AlarmListener;
 import dpvi.app.event_sistem.EventAlarm;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.Serializable;
@@ -38,6 +39,8 @@ public class DigitalClock extends JLabel implements Serializable{
         } 
         );
         timer.start();
+        this.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        
     }
 
     public boolean isFormato24h() {

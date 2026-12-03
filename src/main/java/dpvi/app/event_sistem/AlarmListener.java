@@ -12,5 +12,7 @@ import java.util.EventListener;
  */
 public interface  AlarmListener extends EventListener{
     
+    public void sonarAlarma(EventAlarm ea);
+    
     
 }
