@@ -5,9 +5,12 @@
 package dpvi.app;
 
 import dpvi.app.event_sistem.AlarmListener;
+import dpvi.app.event_sistem.EventAlarm;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.Serializable;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -30,7 +33,7 @@ public class DigitalClock extends JLabel implements Serializable{
         timer = new Timer(1000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                
+                actualizarReloj();
             }
         } 
         );
@@ -77,7 +80,42 @@ public class DigitalClock extends JLabel implements Serializable{
         this.mensajeAlarma = mensajeAlarma;
     }
     
+    public void addAlarmListener (AlarmListener al){
+        
+        this.alarmListener = al;
+    }
     
+    public void actualizarReloj(){
+        
+       String formatoHora;
+       DateTimeFormatter tipo24h = DateTimeFormatter.ofPattern("HH:mm:ss");
+       DateTimeFormatter tipo12h = DateTimeFormatter.ofPattern("hh:mm:ss a");
+       LocalTime lc = LocalTime.now();
+       if(isFormato24h()){
+           formatoHora = lc.format(tipo24h);
+       }else{
+           formatoHora = lc.format(tipo12h);
+       }
+       
+       this.setText(formatoHora);
+       
+       if(isAlarmaActivada() && hora == lc.getHour() && minuto == lc.getMinute()){
+           if(alarmaYaSonada == false && alarmListener != null){
+               
+               alarmaYaSonada = true;
+               
+              EventAlarm ea =  new EventAlarm(this);
+              
+              alarmListener.sonarAlarma(ea);
+           }
+       } else{
+           alarmaYaSonada = false;
+       }
+       
+      
+       
+      
+    }
     
     
 }
