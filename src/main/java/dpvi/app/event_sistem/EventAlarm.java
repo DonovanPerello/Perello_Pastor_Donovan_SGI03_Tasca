@@ -4,10 +4,16 @@
  */
 package dpvi.app.event_sistem;
 
+import java.util.EventObject;
+
 /**
  *
  * @author donih
  */
-public class EventAlarm {
+public class EventAlarm extends EventObject{
+    
+    public EventAlarm(Object source) {
+        super(source);
+    }
     
 }

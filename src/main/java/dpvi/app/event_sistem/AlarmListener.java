@@ -4,10 +4,13 @@
  */
 package dpvi.app.event_sistem;
 
+import java.util.EventListener;
+
 /**
  *
  * @author donih
  */
-public class AlarmListener {
+public interface  AlarmListener extends EventListener{
+    
     
 }
